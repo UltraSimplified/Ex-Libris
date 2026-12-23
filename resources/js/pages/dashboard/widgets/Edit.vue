@@ -568,15 +568,16 @@ const confirmDelete = (): boolean =>
                             </button>
                         </div>
 
-                        <a
-                            :href="snippets.link"
-                            target="_blank"
-                            rel="noopener"
-                            class="inline-flex items-center gap-1 text-sm text-muted-foreground underline-offset-4 hover:underline"
-                        >
-                            Open it on its own
-                            <ExternalLink class="size-3.5" />
-                        </a>
+                        <Button variant="outline" as-child>
+                            <a
+                                :href="previewSrc"
+                                target="_blank"
+                                rel="noopener"
+                            >
+                                Preview widget
+                                <ExternalLink />
+                            </a>
+                        </Button>
                     </section>
 
                     <section class="space-y-1">

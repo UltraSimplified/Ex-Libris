@@ -84,8 +84,13 @@ test('the dashboard previews a widget as its settings change', function () {
 
     $page->click('Compact')->wait(1);
 
-    expect($page->script('document.querySelector("iframe[title=\'Widget preview\']").src'))
-        ->toContain('density=compact');
+    $preview = $page->script('document.querySelector("iframe[title=\'Widget preview\']").src');
+
+    expect($preview)->toContain('density=compact');
+
+    // The button opens what the panel shows, not the widget as last saved.
+    expect($page->script('[...document.querySelectorAll("a")].find((link) => link.textContent.trim() === "Preview widget")?.href'))
+        ->toBe($preview);
 
     $page->screenshot(filename: 'gig-widget-dashboard');
 });
