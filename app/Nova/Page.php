@@ -2,6 +2,7 @@
 
 namespace App\Nova;
 
+use App\Nova\Concerns\ShowsLayoutImages;
 use Jacobfitzp\NovaCanvas\Canvas;
 use Laravel\Nova\Actions\Action;
 use Laravel\Nova\Card;
@@ -21,6 +22,8 @@ use Whitecube\NovaFlexibleContent\Flexible;
  */
 class Page extends Resource
 {
+    use ShowsLayoutImages;
+
     /**
      * The model the resource corresponds to.
      *
@@ -74,19 +77,19 @@ class Page extends Resource
                     Text::make('cite'),
                 ])
                 ->addLayout('Left image', 'imgleft', [
-                    Image::make('Image')->disk('do')->prunable(),
+                    Image::make('Image')->disk('do')->prunable()->store($this->asWebp()),
                     Textarea::make('alt'),
                     Text::make('caption'),
                     Canvas::make('Text'),
                 ])
                 ->addLayout('Right image', 'imgright', [
                     Canvas::make('Text'),
-                    ImageCropper::make('Image')->disk('do')->prunable(),
+                    ImageCropper::make('Image')->disk('do')->prunable()->store($this->asWebp()),
                     Textarea::make('alt'),
                     Text::make('caption'),
                 ])
                 ->addLayout('Full width image', 'imgfull', [
-                    ImageCropper::make('Image')->disk('do')->prunable(),
+                    ImageCropper::make('Image')->disk('do')->prunable()->store($this->asWebp()),
                     Textarea::make('alt'),
                     Text::make('caption'),
                 ])

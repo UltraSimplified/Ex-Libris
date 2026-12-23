@@ -2,6 +2,9 @@
 
 namespace App\Nova\Concerns;
 
+use App\Services\Images\BodyImage;
+use Closure;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Nova\Fields\Image;
 
@@ -29,5 +32,17 @@ trait ShowsLayoutImages
             ->thumbnail($url)
             ->preview($url)
             ->deletable(false);
+    }
+
+    /**
+     * How an image field in a layout stores its upload: as a webp, scaled
+     * down to what a reader sees.
+     *
+     * @return Closure(Request, object, string, string): string
+     */
+    protected function asWebp(string $directory = ''): Closure
+    {
+        return static fn (Request $request, object $model, string $attribute, string $requestAttribute): string => app(BodyImage::class)
+            ->store($request->file($requestAttribute), $directory);
     }
 }

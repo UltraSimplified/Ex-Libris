@@ -25,6 +25,7 @@ const page = usePage();
                     "
                     class="w-full rounded-lg"
                     :alt="props.layout.attributes.alt"
+                    loading="lazy"
                 />
             </a>
             <img
@@ -32,6 +33,7 @@ const page = usePage();
                 :src="page.props.cdnUrl + '/' + props.layout.attributes.image"
                 class="w-full rounded-lg"
                 :alt="props.layout.attributes.alt"
+                loading="lazy"
             />
             <div
                 class="-ml-2 w-full pt-2 pl-2 text-sm md:-mb-6"

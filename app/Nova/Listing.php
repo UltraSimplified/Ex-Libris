@@ -224,10 +224,7 @@ class Listing extends Resource
                 ->button('Add Image')
                 ->addLayout('Image', 'image', [
                     $this->layoutImage(Image::make('Image', 'image'), 'do')
-                        ->store(function ($request, $model, $attribute, $requestAttribute) {
-                            return $request->file($requestAttribute)
-                                ->store('gallery', 'do');
-                        }),
+                        ->store($this->asWebp('gallery')),
                     Text::make('Caption')->nullable(),
                 ])
                 ->confirmRemove()

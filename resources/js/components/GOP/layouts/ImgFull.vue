@@ -31,6 +31,7 @@ const imageClass = computed(() =>
                 :src="page.props.cdnUrl + '/' + props.layout.attributes.image"
                 :class="imageClass"
                 :alt="props.layout.attributes.alt"
+                loading="lazy"
             />
         </a>
         <img
@@ -38,6 +39,7 @@ const imageClass = computed(() =>
             :src="page.props.cdnUrl + '/' + props.layout.attributes.image"
             :class="imageClass"
             :alt="props.layout.attributes.alt"
+            loading="lazy"
         />
         <div
             class="-mb-6 w-full pt-2 pl-2 text-sm"

@@ -144,7 +144,7 @@ class Feature extends Resource
                     Text::make('cite'),
                 ])
                 ->addLayout('Left image', 'imgleft', [
-                    $this->layoutImage(Image::make('Image'), FeatureImages::DISK),
+                    $this->layoutImage(Image::make('Image'), FeatureImages::DISK)->store($this->asWebp()),
                     Text::make('link'),
                     Textarea::make('alt'),
                     Text::make('caption'),
@@ -152,13 +152,13 @@ class Feature extends Resource
                 ])
                 ->addLayout('Right image', 'imgright', [
                     Canvas::make('Text'),
-                    $this->layoutImage(ImageCropper::make('Image'), FeatureImages::DISK),
+                    $this->layoutImage(ImageCropper::make('Image'), FeatureImages::DISK)->store($this->asWebp()),
                     Text::make('link'),
                     Textarea::make('alt'),
                     Text::make('caption'),
                 ])
                 ->addLayout('Full width image', 'imgfull', [
-                    $this->layoutImage(ImageCropper::make('Image'), FeatureImages::DISK),
+                    $this->layoutImage(ImageCropper::make('Image'), FeatureImages::DISK)->store($this->asWebp()),
                     Text::make('link'),
                     Textarea::make('alt'),
                     Text::make('caption'),

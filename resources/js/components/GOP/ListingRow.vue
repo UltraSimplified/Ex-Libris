@@ -54,7 +54,14 @@ const slugify = (str: string) => {
         <!-- Image: full width on mobile, fixed column on desktop -->
 
         <div class="relative md:w-44 md:shrink-0">
-            <img :src="props.listing.image" alt="" class="w-full rounded" />
+            <img
+                :src="props.listing.image"
+                alt=""
+                width="548"
+                height="462"
+                loading="lazy"
+                class="w-full rounded"
+            />
             <SoldOutFlash v-if="props.listing.sold_out" />
         </div>
 
