@@ -19,13 +19,6 @@ use Inertia\Response;
 class WriterController extends Controller
 {
     /**
-     * The columns of a feature its card shows.
-     *
-     * @var list<string>
-     */
-    private const CARD = ['id', 'slug', 'title', 'excerpt', 'cover_photo', 'cover_alt_text', 'published', 'tag_id', 'status'];
-
-    /**
      * Show the writer whose name makes this slug.
      *
      * Writers are found by their name, as Our Writers links to them, so
@@ -61,7 +54,7 @@ class WriterController extends Controller
                 ->with('tag')
                 ->orderByDesc('published')
                 ->orderByDesc('id')
-                ->get(self::CARD),
+                ->get(Feature::CARD),
             'issues' => $this->issues($writer),
             'previous' => $this->neighbour($writers, $position - 1),
             'next' => $this->neighbour($writers, $position + 1),

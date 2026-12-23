@@ -2,7 +2,6 @@
 import { Head } from '@inertiajs/vue3';
 import type { Listing } from '@/types/global';
 import Advert from '../components/GOP/Advert.vue';
-import Favicon from '../components/GOP/Favicon.vue';
 import ListItem from '../components/GOP/ListItem.vue';
 import Subscribe from '../components/GOP/Subscribe.vue';
 import DefaultLayout from '../layouts/DefaultLayout.vue';
@@ -26,7 +25,6 @@ const props = withDefaults(defineProps<Props>(), { preview: false });
     <Head>
         <title>{{ props.title }}</title>
         <meta property="og:title" :content="props.title" />
-        <Favicon />
     </Head>
 
     <ListItem

@@ -131,6 +131,40 @@ test('the features after the lead come six at a time, none of them repeating the
         ->and($seen)->toBe($features->skip(4)->pluck('id')->values()->all());
 });
 
+test('the features page, a tag\'s page and the home page send what a card shows, and never the article itself', function (string $address, array $lists) {
+    $writer = User::factory()->writer()->create(['name' => 'Ada Lovelace']);
+
+    Feature::factory()->count(6)->create([
+        'tag_id' => $this->featuresTag->id,
+        'user_id' => $writer->id,
+        'body' => json_encode([['layout' => 'wysiwyg', 'key' => 'abc', 'attributes' => ['content' => 'The whole article']]]),
+        'excerpt' => 'The start of it',
+    ]);
+
+    $response = $this->get($address)->assertOk()->assertDontSee('The whole article');
+
+    $props = $response->viewData('page')['props'];
+
+    foreach ($lists as $list) {
+        expect(data_get($props, $list))
+            ->toHaveKeys(['id', 'slug', 'title', 'excerpt', 'cover_photo', 'cover_alt_text', 'status'])
+            ->not->toHaveKey('body')
+            ->and(data_get($props, $list.'.excerpt'))->toBe('The start of it')
+            ->and(data_get($props, $list.'.tag.tag'))->toBe('Interviews')
+            ->and(data_get($props, $list.'.user.slug'))->toBe('ada-lovelace');
+    }
+})->with([
+    'features' => ['/magazine/features', ['latest', 'features.0', 'more.data.0']],
+    'a tag' => ['/magazine/features/interviews', ['latest', 'features.0', 'more.data.0']],
+    'home' => ['/', ['featured.0', 'features.0']],
+]);
+
+test('the page\'s home screen icon is there to be fetched', function () {
+    $this->get(route('Features'))->assertSee('<link rel="apple-touch-icon" href="/apple-touch-icon.png">', false);
+
+    expect(getimagesize(public_path('apple-touch-icon.png')))->toMatchArray([0 => 180, 1 => 180, 'mime' => 'image/png']);
+});
+
 test('the index renders with no features at all', function () {
     $this->get(route('Features'))
         ->assertOk()

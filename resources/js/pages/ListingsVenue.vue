@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import type { Listing, Venue } from '@/types/global';
-import Favicon from '../components/GOP/Favicon.vue';
 import ListingsVenueIndex from '../components/GOP/ListingsVenueIndex.vue';
 import Promo from '../components/GOP/Promo.vue';
 import Subscribe from '../components/GOP/Subscribe.vue';
@@ -20,7 +19,6 @@ const props = defineProps<Props>();
     <Head>
         <title>{{ props.title }}</title>
         <meta property="og:title" :content="props.title" />
-        <Favicon />
     </Head>
     <DefaultLayout>
         <div class="md:w-full md:pl-48">

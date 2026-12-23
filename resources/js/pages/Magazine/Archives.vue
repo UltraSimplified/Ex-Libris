@@ -3,7 +3,6 @@ import { usePage, Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import type { Magazine } from '@/types/global';
 import Advert from '../../components/GOP/Advert.vue';
-import Favicon from '../../components/GOP/Favicon.vue';
 import Subscribe from '../../components/GOP/Subscribe.vue';
 import DefaultLayout from '../../layouts/DefaultLayout.vue';
 
@@ -25,7 +24,6 @@ const years = computed(() => {
     <Head>
         <title>{{ props.title }}</title>
         <meta property="og:title" :content="props.title" />
-        <Favicon />
     </Head>
 
     <DefaultLayout>

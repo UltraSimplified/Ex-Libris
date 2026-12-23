@@ -71,7 +71,7 @@ Route::get('/', function () {
         ->withByline()
         ->with('tag')
         ->limit(3)
-        ->get();
+        ->get(Feature::CARD);
 
     return Inertia::render('Welcome', [
         'meta' => SiteMeta::home()->toArray(),

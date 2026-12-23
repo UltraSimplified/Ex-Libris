@@ -86,7 +86,7 @@ class FeatureController extends Controller
             ->withByline()
             ->with('tag')
             ->limit(4)
-            ->get();
+            ->get(Feature::CARD);
 
         return Inertia::render('Magazine/Features', [
             'title' => $title,
@@ -98,7 +98,7 @@ class FeatureController extends Controller
                 ->orderByDesc('id')
                 ->withByline()
                 ->with('tag')
-                ->paginate(self::MORE_PER_PAGE)),
+                ->paginate(self::MORE_PER_PAGE, Feature::CARD)),
         ]);
     }
 

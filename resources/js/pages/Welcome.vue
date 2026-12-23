@@ -2,7 +2,6 @@
 import { Head } from '@inertiajs/vue3';
 import type { Article, Magazine } from '@/types/global';
 import Advert from '../components/GOP/Advert.vue';
-import Favicon from '../components/GOP/Favicon.vue';
 import Hero from '../components/GOP/Hero.vue';
 import Interviews from '../components/GOP/Interviews.vue';
 import Subscribe from '../components/GOP/Subscribe.vue';
@@ -22,7 +21,6 @@ const props = defineProps<Props>();
 <template>
     <Head>
         <title>{{ props.title }}</title>
-        <Favicon />
     </Head>
     <DefaultLayout>
         <div class="md:w-full md:pl-48">

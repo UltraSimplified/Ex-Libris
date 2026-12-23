@@ -93,6 +93,15 @@ class Feature extends Model implements Sortable
     public const BYLINE = ['id', 'name', 'avatar', 'avatar_alt_text', 'bio', 'is_writer'];
 
     /**
+     * The columns a feature's card or lead panel shows, and those its tag
+     * and byline are loaded by. The body is left out: it is the whole
+     * article, and a list of features would send every one of them.
+     *
+     * @var list<string>
+     */
+    public const CARD = ['id', 'slug', 'title', 'excerpt', 'cover_photo', 'cover_alt_text', 'published', 'featured', 'status', 'tag_id', 'user_id'];
+
+    /**
      * Give a byline the address of its writer's page, as Our Writers makes
      * it from their name, or none for an account that is not on the
      * masthead and so has no page. Whether it is one stays here: the slug
@@ -163,7 +172,7 @@ class Feature extends Model implements Sortable
             ->orderByDesc('created_at')
             ->withByline()
             ->with('tag')
-            ->get();
+            ->get(self::CARD);
 
         if ($featured->isNotEmpty()) {
             return $featured;
@@ -176,7 +185,7 @@ class Feature extends Model implements Sortable
             ->withByline()
             ->with('tag')
             ->limit(1)
-            ->get();
+            ->get(self::CARD);
     }
 
     /**

@@ -2,7 +2,6 @@
 import { Head } from '@inertiajs/vue3';
 import Advert from '@/components/GOP/Advert.vue';
 import type { Category, Listing, Promoter, Venue } from '@/types/global';
-import Favicon from '../components/GOP/Favicon.vue';
 import ListingsIndex from '../components/GOP/ListingsIndex.vue';
 import Subscribe from '../components/GOP/Subscribe.vue';
 import DefaultLayout from '../layouts/DefaultLayout.vue';
@@ -31,7 +30,6 @@ const props = defineProps<Props>();
     <Head>
         <title>{{ props.title }}</title>
         <meta property="og:title" :content="props.title" />
-        <Favicon />
     </Head>
     <DefaultLayout>
         <div class="md:w-full md:pl-48">
