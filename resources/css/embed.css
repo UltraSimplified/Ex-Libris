@@ -354,6 +354,172 @@ body {
     opacity: 0.7;
 }
 
+/* --- Elegant: a calendar headed by month ---------------------------- */
+
+.gop-month + .gop-month {
+    margin-top: 2.25em;
+}
+
+.gop-month-name {
+    display: flex;
+    align-items: center;
+    gap: 1.25em;
+    margin: 0;
+    font-size: 1.07em;
+    font-weight: 400;
+}
+
+.gop-month-name::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gop-line);
+}
+
+.density-elegant .gop-event {
+    display: grid;
+    grid-template-columns: 3.6em minmax(0, 1fr);
+    margin-top: 1.75em;
+}
+
+.gop-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: start;
+    min-width: 2.2em;
+    line-height: 1.3;
+}
+
+.gop-day-name {
+    color: var(--gop-muted);
+    font-size: 0.73em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.gop-day-number {
+    font-size: 1.5em;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.gop-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.gop-entry-image {
+    display: block;
+    aspect-ratio: 548 / 462;
+    overflow: hidden;
+}
+
+.gop-entry-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.density-elegant .gop-when {
+    color: var(--gop-text);
+    font-size: 0.93em;
+}
+
+.density-elegant .gop-title {
+    margin: 0.3em 0 0.35em;
+    font-size: 1.27em;
+    line-height: 1.35;
+}
+
+.gop-where,
+.gop-summary {
+    margin: 0;
+    font-size: 0.93em;
+    line-height: 1.6;
+}
+
+.gop-summary {
+    max-width: 44em;
+    margin-top: 0.9em;
+    overflow-wrap: anywhere;
+}
+
+.gop-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0.7em 0 0;
+    padding: 0.2em 0.8em 0.2em 0.5em;
+    border-radius: 1em;
+    background: var(--gop-line);
+    font-size: 0.8em;
+}
+
+.gop-category::before {
+    content: '';
+    width: 1em;
+    height: 1em;
+    flex: none;
+    border-radius: 50%;
+    background: var(--gop-accent);
+    /* An accent close to the pill's own colour still shows as a dot. */
+    box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.5);
+}
+
+.gop-entry-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3em 1.25em;
+    margin-top: 0.9em;
+}
+
+/* A line of text rather than a block of colour, so the words lead. */
+.density-elegant .gop-button {
+    padding: 0.15em 0;
+    border-bottom: 2px solid var(--gop-brand);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--gop-text) !important;
+    font-size: 0.93em;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.density-elegant .gop-button.is-quiet {
+    border-color: var(--gop-line);
+}
+
+.density-elegant .gop-button.is-sold-out {
+    border: 0;
+    color: var(--gop-muted) !important;
+}
+
+@media (min-width: 560px) {
+    .density-elegant .gop-event {
+        grid-template-columns: 5.5em minmax(0, 1fr);
+        margin-top: 2.25em;
+    }
+
+    .gop-entry {
+        flex-direction: row-reverse;
+        align-items: flex-start;
+        gap: 1.75em;
+    }
+
+    .gop-entry-image {
+        flex: none;
+        width: 32%;
+        max-width: 340px;
+    }
+
+    .density-elegant .gop-title {
+        font-size: 1.53em;
+    }
+}
+
 /* --- Around the events ---------------------------------------------- */
 
 .gop-empty,

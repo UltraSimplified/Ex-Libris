@@ -84,6 +84,52 @@ test('every style renders', function (WidgetDensity $density) {
         ->assertSee('Styled Gig');
 })->with(WidgetDensity::cases());
 
+test('the elegant style files events under the month and day they are next on', function () {
+    $this->travelTo('2026-12-14 12:00');
+    $venue = Venue::factory()->create();
+    $widget = Widget::factory()->for($venue, 'owner')->create(['density' => WidgetDensity::Elegant]);
+    Listing::factory()->for($venue)->onDays('2026-12-01', '2027-01-06')->create(['title' => 'Monthly Class']);
+    Listing::factory()->for($venue)->create(['title' => 'Spoon Show', 'start_date' => '2026-12-03', 'end_date' => '2026-12-22']);
+    Listing::factory()->for($venue)->create(['title' => 'Carol Concert', 'start_date' => '2026-12-20']);
+
+    $this->get(route('widgets.embed', $widget->key))
+        ->assertOk()
+        ->assertSeeInOrder([
+            'December 2026',
+            '<time class="gop-day" datetime="2026-12-14">', 'Spoon Show',
+            '<time class="gop-day" datetime="2026-12-20">', 'Carol Concert',
+            'January 2027',
+            '<time class="gop-day" datetime="2027-01-06">', 'Monthly Class',
+        ], false);
+});
+
+test('the elegant style opens each description, cut short and with any markup left out', function () {
+    $venue = Venue::factory()->create();
+    $widget = Widget::factory()->for($venue, 'owner')->create(['density' => WidgetDensity::Elegant]);
+    Listing::factory()->for($venue)->create([
+        'body' => "An evening of <script>alert(1)</script>carols\r\n\r\nby candlelight & song. ".str_repeat('More words. ', 30).'The very end.',
+        'meta_description' => 'carols, stroud, christmas',
+    ]);
+
+    $this->get(route('widgets.embed', $widget->key))
+        ->assertOk()
+        ->assertSee('carols by candlelight & song. More words.')
+        ->assertDontSee('<script>alert(1)', false)
+        ->assertDontSee('The very end.')
+        ->assertDontSee('carols, stroud, christmas');
+});
+
+test('the elegant style says where each event is when they may be at different venues', function () {
+    $promoter = Promoter::factory()->create();
+    $widget = Widget::factory()->forPromoter($promoter)->create(['density' => WidgetDensity::Elegant]);
+    $hall = Venue::factory()->create(['name' => 'Emergence Commons', 'address' => '1 Kendrick Street,', 'town' => 'Stroud']);
+    Listing::factory()->for($promoter)->create(['venue_id' => $hall->id]);
+
+    $this->get(route('widgets.embed', $widget->key))
+        ->assertOk()
+        ->assertSee('<strong>Emergence Commons</strong> 1 Kendrick Street, Stroud', false);
+});
+
 test('a widget follows its owner\'s colours unless it has its own', function () {
     $venue = Venue::factory()->create(['brand_colour' => '#b00020']);
     Listing::factory()->for($venue)->create(['start_date' => today()->addDay()]);

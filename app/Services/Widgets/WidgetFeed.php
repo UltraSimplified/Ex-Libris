@@ -7,6 +7,7 @@ use App\Models\Venue;
 use App\Models\Widget;
 use App\Support\AffiliateLink;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -19,6 +20,12 @@ use Illuminate\Support\Str;
  */
 class WidgetFeed
 {
+    /**
+     * How much of an event's description a style that shows one has room
+     * for: three lines or so.
+     */
+    private const SUMMARY_LENGTH = 200;
+
     /**
      * The owner's events that have not finished, soonest first,
      * as many as the widget is set to show.
@@ -36,11 +43,15 @@ class WidgetFeed
 
         return $widget->constrainListings(Listing::query())
             ->select([
-                'id', 'title', 'slug', 'thumbnail', 'start_date', 'end_date',
+                'id', 'title', 'slug', 'body', 'thumbnail', 'start_date', 'end_date',
                 'event_time_description', 'additional_date_information', 'ticket_price',
                 'sold_out', 'event_link', 'venue_id', 'category_id',
             ])
-            ->with(['venue:id,name,town,url', 'category:id,name,slug'])
+            ->with([
+                'venue:id,name,address,town,url',
+                'category:id,name,slug',
+                'days' => fn (Relation $days): Relation => $days->whereDate('day', '>=', today()),
+            ])
             ->current()
             ->orderBy('start_date')
             ->orderBy('title')
@@ -89,8 +100,12 @@ class WidgetFeed
             'image' => $this->imageUrl($listing->thumbnail),
             'category' => $listing->category?->name,
             'venue' => $venue && $venue->id ? trim($venue->name.($venue->town ? ', '.$venue->town : '')) : null,
+            'venue_name' => $venue && $venue->id ? $venue->name : null,
+            'venue_address' => $this->address($venue),
+            'summary' => $this->summary($listing),
             'start' => $start,
             'end' => $end,
+            'next_on' => $this->nextOn($listing),
             'under_way' => $end !== null && $start->lt(today()),
             'when' => $this->when($start, $end),
             'time' => trim((string) $listing->event_time_description) ?: null,
@@ -102,6 +117,47 @@ class WidgetFeed
                 ? route('widgets.click', ['widget' => $widget->key, 'listing' => $listing->id])
                 : null,
         ];
+    }
+
+    /**
+     * The next day it is on, for a style that files events by day: its start
+     * if that is still to come, and for a run under way the next of its
+     * chosen days, or today when it is on every day.
+     *
+     * Reads only the days still to come, which is all events() loads.
+     */
+    private function nextOn(Listing $listing): CarbonInterface
+    {
+        return $listing->days->first()->day
+            ?? ($listing->start_date->gt(today()) ? $listing->start_date : today());
+    }
+
+    /**
+     * The opening of its description. Not the search description, which is
+     * as often a list of keywords as a sentence.
+     */
+    private function summary(Listing $listing): ?string
+    {
+        $summary = (string) Str::of((string) $listing->body)
+            ->stripTags()
+            ->squish()
+            ->limit(self::SUMMARY_LENGTH, '…', preserveWords: true);
+
+        return $summary !== '' ? $summary : null;
+    }
+
+    /**
+     * Where the venue is, without the stray commas some addresses were
+     * typed in with.
+     */
+    private function address(?Venue $venue): ?string
+    {
+        $address = collect([$venue?->address, $venue?->town])
+            ->map(fn (?string $line): string => trim(Str::squish((string) $line), ' ,'))
+            ->filter()
+            ->implode(', ');
+
+        return $address !== '' ? $address : null;
     }
 
     /**
